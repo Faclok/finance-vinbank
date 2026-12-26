@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 590" width="1300" height="590" role="img" aria-label="Сколько рублей получится, если продать сейчас">
+<title>Сколько рублей получится, если продать сейчас</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1.5 L10,5 L0,8.5 z" fill="#16191c"/></marker></defs>
+<rect width="1300" height="590" rx="18" fill="#eef1f4"/>
+<text x="40.0" y="54.0" font-family="'Inter Tight', Inter, 'Segoe UI', Roboto, Arial, sans-serif" font-size="28" font-weight="600" fill="#16191c" text-anchor="start">Сколько рублей получится, если продать сейчас</text>
+<text x="40.0" y="84.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#56616b" text-anchor="start">Курсы настоящие, на 26.12.2026. Количество BTC — пример</text>
+<rect x="40" y="110" width="1220" height="210" rx="14" fill="#ffffff" stroke="#d5dbe0" stroke-width="1.4"/>
+<text x="60.0" y="142.0" font-family="'Inter Tight', Inter, 'Segoe UI', Roboto, Arial, sans-serif" font-size="17" font-weight="700" fill="#16191c" text-anchor="start">Расчёт</text>
+<rect x="60" y="162" width="268" height="130" rx="12" fill="#fff4de"/>
+<text x="76.0" y="192.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#56616b" text-anchor="start">В кошельке</text>
+<text x="76.0" y="234.0" font-family="'Inter Tight', Inter, 'Segoe UI', Roboto, Arial, sans-serif" font-size="24" font-weight="700" fill="#16191c" text-anchor="start">0,02 BTC</text>
+<text x="76.0" y="266.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#56616b" text-anchor="start">сумма по адресам</text>
+<text x="346.0" y="238.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="600" fill="#16191c" text-anchor="middle">×</text>
+<rect x="364" y="162" width="268" height="130" rx="12" fill="#e4eefb"/>
+<text x="380.0" y="192.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#56616b" text-anchor="start">Курс BTC / USDT</text>
+<text x="380.0" y="234.0" font-family="'Inter Tight', Inter, 'Segoe UI', Roboto, Arial, sans-serif" font-size="24" font-weight="700" fill="#16191c" text-anchor="start">49 358,80</text>
+<text x="380.0" y="266.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#56616b" text-anchor="start">Bybit, цена покупателя</text>
+<text x="650.0" y="238.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="600" fill="#16191c" text-anchor="middle">×</text>
+<rect x="668" y="162" width="268" height="130" rx="12" fill="#e4eefb"/>
+<text x="684.0" y="192.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#56616b" text-anchor="start">Курс USDT / RUB</text>
+<text x="684.0" y="234.0" font-family="'Inter Tight', Inter, 'Segoe UI', Roboto, Arial, sans-serif" font-size="24" font-weight="700" fill="#16191c" text-anchor="start">86,57</text>
+<text x="684.0" y="266.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#56616b" text-anchor="start">Rapira, цена покупателя</text>
+<text x="954.0" y="238.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="600" fill="#16191c" text-anchor="middle">=</text>
+<rect x="972" y="162" width="268" height="130" rx="12" fill="#dcf6e6"/>
+<text x="988.0" y="192.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#56616b" text-anchor="start">Если продать</text>
+<text x="988.0" y="234.0" font-family="'Inter Tight', Inter, 'Segoe UI', Roboto, Arial, sans-serif" font-size="24" font-weight="700" fill="#16191c" text-anchor="start">85 459,83 ₽</text>
+<text x="988.0" y="266.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#56616b" text-anchor="start">или 987,18 USDT</text>
+<text x="40.0" y="362.0" font-family="'Inter Tight', Inter, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="600" fill="#16191c" text-anchor="start">Почему на руки выйдет немного другая сумма</text>
+<rect x="40" y="384" width="290" height="170" rx="14" fill="#ffffff" stroke="#d5dbe0" stroke-width="1.4"/>
+<text x="60.0" y="416.0" font-family="'Inter Tight', Inter, 'Segoe UI', Roboto, Arial, sans-serif" font-size="17" font-weight="700" fill="#16191c" text-anchor="start">Комиссия биржи</text>
+<text x="60.0" y="456.0" font-family="'Inter Tight', Inter, 'Segoe UI', Roboto, Arial, sans-serif" font-size="24" font-weight="700" fill="#16191c" text-anchor="start">−85 ₽</text>
+<text x="60.0" y="492.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#56616b" text-anchor="start">0,1 % со сделки.</text>
+<text x="60.0" y="513.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#56616b" text-anchor="start">На части тарифов 0,2 %</text>
+<rect x="350" y="384" width="290" height="170" rx="14" fill="#ffffff" stroke="#d5dbe0" stroke-width="1.4"/>
+<text x="370.0" y="416.0" font-family="'Inter Tight', Inter, 'Segoe UI', Roboto, Arial, sans-serif" font-size="17" font-weight="700" fill="#16191c" text-anchor="start">Глубина стакана</text>
+<text x="370.0" y="456.0" font-family="'Inter Tight', Inter, 'Segoe UI', Roboto, Arial, sans-serif" font-size="24" font-weight="700" fill="#16191c" text-anchor="start">≈ 0 ₽</text>
+<text x="370.0" y="492.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#56616b" text-anchor="start">Первый покупатель брал</text>
+<text x="370.0" y="513.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#56616b" text-anchor="start">0,46 BTC, кошелёк меньше</text>
+<rect x="660" y="384" width="290" height="170" rx="14" fill="#ffffff" stroke="#d5dbe0" stroke-width="1.4"/>
+<text x="680.0" y="416.0" font-family="'Inter Tight', Inter, 'Segoe UI', Roboto, Arial, sans-serif" font-size="17" font-weight="700" fill="#16191c" text-anchor="start">Где продать USDT</text>
+<text x="680.0" y="456.0" font-family="'Inter Tight', Inter, 'Segoe UI', Roboto, Arial, sans-serif" font-size="24" font-weight="700" fill="#16191c" text-anchor="start">86,57–86,77</text>
+<text x="680.0" y="492.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#56616b" text-anchor="start">Rapira и ABCEX в один день.</text>
+<text x="680.0" y="513.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#56616b" text-anchor="start">На P2P курс опять другой</text>
+<rect x="970" y="384" width="290" height="170" rx="14" fill="#ffffff" stroke="#d5dbe0" stroke-width="1.4"/>
+<text x="990.0" y="416.0" font-family="'Inter Tight', Inter, 'Segoe UI', Roboto, Arial, sans-serif" font-size="17" font-weight="700" fill="#16191c" text-anchor="start">Вывод рублей</text>
+<text x="990.0" y="456.0" font-family="'Inter Tight', Inter, 'Segoe UI', Roboto, Arial, sans-serif" font-size="24" font-weight="700" fill="#16191c" text-anchor="start">зависит</text>
+<text x="990.0" y="492.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#56616b" text-anchor="start">Комиссия сети, площадки</text>
+<text x="990.0" y="513.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#56616b" text-anchor="start">и банка. Заранее не посчитать</text>
+</svg>

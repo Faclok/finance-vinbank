@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Банка crypto-vinbank в 3D</title>
+<style>
+:root{color-scheme:light dark}
+/* запасные цвета: страницу открывают и отдельным файлом, и внутри чата со своей темой */
+:where(:root){--border:light-dark(#cfd6dc,#3a424a);--primary:light-dark(#16191c,#e9ecef);--primary-foreground:light-dark(#fff,#16191c);--accent:light-dark(#e9edf0,#2a3036);--background:light-dark(#fff,#16191c);--foreground:light-dark(#16191c,#e9ecef);--muted-foreground:light-dark(#56616b,#9aa5ae);--ring:light-dark(#1c7ed6,#74c0fc);--radius:8px}
+:where(html){padding:12px;background:var(--background)}
+body{margin:0;font-family:var(--font-sans,system-ui,sans-serif);color:var(--foreground);font-size:14px;line-height:1.45}
+#stage{position:relative;height:520px;touch-action:pan-y;cursor:grab}
+#stage:active{cursor:grabbing}
+canvas{display:block;width:100%!important;height:100%!important}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+button{font:inherit;color:var(--foreground);background:transparent;border:1px solid var(--border);border-radius:var(--radius,8px);padding:6px 12px;min-height:36px;cursor:pointer}
+button:hover{background:var(--accent)}
+button[aria-pressed=true]{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}
+button:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.sp{flex:1}
+#zoom{position:absolute;right:0;bottom:0;display:flex;flex-direction:column;gap:6px;z-index:1}#zoom button{width:36px;padding:0;background:var(--background)}
+.tag{position:absolute;left:0;top:0;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;box-shadow:0 0 0 2px #fff;pointer-events:none}
+#steps{display:flex;gap:12px;align-items:center;min-height:52px;margin-top:4px}
+#steps p{margin:0;flex:1}
+#steps b{font-variant-numeric:tabular-nums}
+#parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:4px 12px;margin-top:8px}
+#parts button{display:flex;gap:10px;align-items:center;text-align:left;border-color:transparent;padding:5px 8px}
+#parts button[aria-pressed=true]{background:var(--accent);color:var(--foreground);border-color:var(--ring)}
+.n{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;color:#fff}
+small{color:var(--muted-foreground);display:block;font-variant-numeric:tabular-nums}
+</style></head><body>
+<div class="bar" id="modes">
+<button data-m="whole" aria-pressed="true">Собрана</button><button data-m="apart" aria-pressed="false">В разборе</button><button data-m="steps" aria-pressed="false">Сборка по шагам</button>
+<span class="sp"></span>
+<button id="cut" aria-pressed="false">Разрез</button><button id="el" aria-pressed="true">Электроника</button>
+</div>
+<div id="stage" role="img" aria-label="Трёхмерная модель банки: можно вращать"><div id="zoom"><button aria-label="Приблизить">+</button><button aria-label="Отдалить">−</button></div></div>
+<div id="steps"><button id="prev" aria-label="Предыдущий шаг">←</button><p id="cap"></p><button id="next" aria-label="Следующий шаг">→</button></div>
+<div id="parts"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const DATA=/*DATA*/;
+const P=[
+ ['1-base-ring','1','Донное кольцо','Ø66 × 22 мм','#4f6272'],
+ ['2-lower-ring','2','Нижнее кольцо','Ø66 × 67 мм','#c98a2b'],
+ ['3-upper-ring','3','Верхнее кольцо','Ø66 × 67 мм','#dca544'],
+ ['4-rim','4','Светящийся ободок','Ø66 × 24 мм','#1fb573'],
+ ['5-port-disc','5','Диск порта','Ø56 × 6,4 мм','#9a7fd1'],
+ ['6-panel','6','Лицевая панель','40 × 95 × 3 мм','#262b30'],
+ ['a-cup','A','Чаша (основание)','Ø60 × 15 мм','#7c8fa3'],
+ ['b-spine','B','Хребет','50 × 124 × 9 мм','#2f7fd6']];
+const EL={devkit:'#1d2327',header:'#c79a35',battery:'#9ec1f5',lcd:'#1f4f9c','lcd-glass':'#06080b','lcd-plug':'#e9e4d6',buttons:'#e4e7ea',trend:'#1a1f22','trend-leds':'#4a525a',usb:'#8b969f','lid-pcb':'#1d7a50','lid-leds':'#baffdc',pins:'#dba93a','power-pcb':'#1d7a50','power-parts':'#33393e','contact-pcb':'#1d7a50','contact-rings':'#e0b043'};
+const G={base:['1-base-ring'],cup:['a-cup','contact-pcb','contact-rings','power-pcb','power-parts'],spine:['b-spine','devkit','header','battery'],lower:['2-lower-ring'],upper:['3-upper-ring'],panel:['6-panel','lcd','lcd-glass','lcd-plug','buttons','trend','trend-leds','usb'],disc:['5-port-disc','lid-pcb','lid-leds','pins'],rim:['4-rim']};
+const STEPS=['Донное кольцо ставим на стол.','Чашу с платой колец и платой питания опускаем в донное кольцо: вырез на шпонку.','Хребет с ESP32 и аккумулятором вставляем шипами в гнёзда чаши.','Нижнее кольцо опускаем с поворотом и доворачиваем на 18° по часовой. Оно прижимает чашу.','Верхнее кольцо ставим так же. Половинки окна сходятся.','Подключаем провода панели. Заводим низ панели язычками и прижимаем верх до щелчка.','Диск порта и плату с пинами вставляем в ободок снизу, крепим тремя винтами М2,5.','Подключаем плату крышки, опускаем ободок и доворачиваем до щелчка.'];
+const stage=document.getElementById('stage'),T=THREE;
+const R=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=T.sRGBEncoding;stage.appendChild(R.domElement);
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(26,1,10,3000);cam.up.set(0,0,1);
+scene.add(new T.HemisphereLight(0xffffff,0x8894a0,.85));
+const L1=new T.DirectionalLight(0xffffff,.75),L2=new T.DirectionalLight(0xffffff,.3);scene.add(L1,L2,L1.target,L2.target);
+const b64=(s,A)=>new A(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer);
+function geom([vs,is]){const v=b64(vs,Int16Array),idx=b64(is,Uint16Array),n=idx.length,pos=new Float32Array(n*3),fn=new Float32Array(n),nor=new Float32Array(n*3),at=new Map;
+ for(let i=0;i<n;i++)for(let k=0;k<3;k++)pos[i*3+k]=v[idx[i]*3+k]/100;
+ const N=[];for(let t=0;t<n;t+=3){const a=new T.Vector3().fromArray(pos,t*3),b=new T.Vector3().fromArray(pos,t*3+3),c=new T.Vector3().fromArray(pos,t*3+6);const w=b.sub(a).cross(c.sub(a));const l=w.length();N.push([w.clone().divideScalar(l||1),l]);for(let j=0;j<3;j++){const q=idx[t+j];(at.get(q)||at.set(q,[]).get(q)).push(t/3)}}
+ const u=new T.Vector3;for(let i=0;i<n;i++){const me=N[(i/3)|0][0];u.set(0,0,0);for(const f of at.get(idx[i]))if(N[f][0].dot(me)>.82)u.addScaledVector(N[f][0],N[f][1]);u.normalize().toArray(nor,i*3)}
+ const g=new T.BufferGeometry;g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('normal',new T.BufferAttribute(nor,3));return g}
+const fg=(getComputedStyle(document.body).color.match(/[\d.]+/g)||[0,0,0]).map(Number),DARK=fg[0]+fg[1]+fg[2]>(fg[0]>1?380:1.5);
+const groups={},meshes={},cuts={},info=Object.fromEntries(P.map(p=>[p[0],p]));
+for(const k in G){const g=groups[k]=new T.Group;scene.add(g);for(const n of G[k]){const body=info[n],col=body?body[4]:EL[n];const add=(key)=>{const ge=geom(DATA[key]);const mat=new T.MeshStandardMaterial({color:new T.Color(col).convertSRGBToLinear(),roughness:.62,metalness:n.startsWith('contact-r')||n=='pins'?.35:.02,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
+  if(n=='4-rim'){mat.transparent=true;mat.opacity=.62;mat.emissive=new T.Color('#0c6b41').convertSRGBToLinear();mat.emissiveIntensity=.9}
+  if(n=='lid-leds'){mat.emissive=new T.Color('#5dffb0');mat.emissiveIntensity=1}
+  const me=new T.Mesh(ge,mat);me.userData={o:mat.opacity,t:mat.transparent};
+  const e=new T.LineSegments(new T.EdgesGeometry(ge,32),new T.LineBasicMaterial({color:DARK?0xe6edf3:0x0b0e11,transparent:true,opacity:body?.42:.25}));me.add(e);g.add(me);return me};
+  meshes[n]=add(n);if(DATA['cut:'+n]){cuts[n]=add('cut:'+n);cuts[n].visible=false}}}
+function screen(){const c=document.createElement('canvas');c.width=480;c.height=640;const x=c.getContext('2d');x.scale(2,2);x.fillStyle='#070a0e';x.fillRect(0,0,240,320);
+ const t=(s,X,Y,z,col,w=400,al='left')=>{x.font=`${w} ${z}px "Inter",system-ui,"Segoe UI",Roboto,"DejaVu Sans",sans-serif`;x.fillStyle=col;x.textAlign=al;x.fillText(s,X,Y)};
+ const F='#fff',D='#8fa0b0',L='#c4cfd9',line=y=>{x.fillStyle='#232b34';x.fillRect(12,y,216,1)},row=(y,a,b)=>{t(a,12,y,14,D);t(b,228,y,17,F,500,'right')};
+ t('Биткоин',12,23,14,D,500);t('14:05',228,23,14,D,500,'right');
+ t('Если продать сейчас',12,54,14,L);t('85 460 ₽',12,94,37,F,700);t('≈ 987,18 USDT',12,120,15,L);t('−1,4 %',228,120,16,'#ff7b72',600,'right');
+ line(136);row(168,'В кошельке','0,02 BTC');row(206,'BTC / USDT','49 358,80');row(244,'USDT / RUB','86,57 ₽');
+ line(270);t('Bybit 14:05',12,296,13,D);t('Rapira 14:05',228,296,13,D,400,'right');
+ const tx=new T.CanvasTexture(c);tx.encoding=T.sRGBEncoding;tx.anisotropy=R.capabilities.getMaxAnisotropy();
+ const m=new T.Mesh(new T.PlaneGeometry(30.6,40.8),new T.MeshBasicMaterial({map:tx}));
+ m.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(new T.Vector3(0,1,0),new T.Vector3(0,0,1),new T.Vector3(1,0,0)));m.position.set(24.06,0,92.1);return m}
+const lit=[screen()];[['#ff4a3d',1],['#dfe8f2',2]].forEach(([c,i])=>{const m=new T.Mesh(new T.BoxGeometry(.1,4.4,4.4),new T.MeshBasicMaterial({color:c}));m.position.set(25.02,(i-2)*6.944,47);lit.push(m)});lit.forEach(m=>groups.panel.add(m));
+let zoom=1,mode='whole',step=7,cut=false,el=true,pick=null,az=.62,alt=.24,cur={},shown=null;
+const pose=(x=0,y=0,z=0,r=0,v=1)=>({x,y,z,r,v});
+const easing=t=>t<0?0:t>1?1:t*t*(3-2*t);
+function target(){const o={};if(mode=='apart'){const y=-52;Object.assign(o,{base:pose(0,y,-38),lower:pose(0,y,-14),upper:pose(0,y,12),disc:pose(0,y,34),rim:pose(0,y,66),panel:pose(46,y+4,-2),cup:pose(0,50,-20),spine:pose(0,50,12)})}
+ else for(const k in G)o[k]=pose();return o}
+function stepPose(s){const o={};const at=(i)=>easing(s-i+1);const from=(i,h)=>{const t=s-i+1;const d=easing(Math.min(1,t/.7)),w=easing((t-.7)/.3);return pose(0,0,h*(1-d),18*(1-w),t>0?1:0)};
+ o.base=pose();o.cup=pose(0,0,70*(1-at(1)),0,s>0?1:0);o.spine=pose(0,0,95*(1-at(2)),0,s>1?1:0);o.lower=from(3,130);o.upper=from(4,95);o.panel=pose(60*(1-at(5)),0,0,0,s>4?1:0);
+ const hold=70,t7=s-6,d=easing(Math.min(1,t7/.7)),w=easing((t7-.7)/.3);o.rim=pose(0,0,hold*(1-d),18*(1-w),s>5?1:0);o.disc=pose(0,0,s<=6?hold-46*(1-at(6)):hold*(1-d),18*(1-w),s>5?1:0);return o}
+function view(){return mode=='apart'?{c:[0,0,80],h:300,w:215}:mode=='steps'?{c:[0,0,112],h:262,w:100}:{c:[0,0,80],h:182,w:92}}
+let V=null,sNow=7,ZC=null;
+function frame(){const tg=mode=='steps'?stepPose(sNow):target();let busy=false;
+ if(mode=='steps'){const d=step-sNow;if(Math.abs(d)>.001){sNow+=Math.sign(d)*Math.min(Math.abs(d),.018*(Math.abs(d)>1?3:1));busy=true}}
+ for(const k in G){const c=cur[k]||(cur[k]={...tg[k]}),t=tg[k],f=mode=='steps'?1:.14;for(const q of['x','y','z','r']){const d=t[q]-c[q];if(Math.abs(d)>.02){c[q]+=d*f;busy=true}else c[q]=t[q]}groups[k].position.set(c.x,c.y,c.z);groups[k].rotation.z=c.r*Math.PI/180;groups[k].visible=!!t.v}
+ const v=view();if(ZC!==null)v.c[2]=ZC;if(!V)V={c:[...v.c],h:v.h,w:v.w};for(let i=0;i<3;i++)V.c[i]+=(v.c[i]-V.c[i])*.14;for(const q of['h','w']){const d=v[q]-V[q];if(Math.abs(d)>.1){V[q]+=d*.14;busy=true}}
+ for(const n in meshes){const body=info[n],m=meshes[n],c=cuts[n];const vis=body?true:el;m.visible=vis&&!(cut&&c);if(c)c.visible=cut;for(const q of[m,c])if(q){const dim=pick&&pick!=n;q.material.transparent=dim||q.userData.t;q.material.opacity=dim?.1:q.userData.o;q.material.depthWrite=!dim;q.children[0].material.opacity=dim?.08:(body?.42:.25)}}
+ for(const m of lit)m.visible=el&&(!pick||pick=='6-panel');
+ const w=stage.clientWidth,h=stage.clientHeight;if(shown!==w+'x'+h){shown=w+'x'+h;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+ const tan=Math.tan(cam.fov*Math.PI/360),dist=Math.max(V.h/2/tan,V.w/2/tan/cam.aspect)*1.04/zoom+40*0;const cx=Math.cos(alt)*Math.cos(az),cy=Math.cos(alt)*Math.sin(az),cz=Math.sin(alt);
+ const right=new T.Vector3(-Math.sin(az),Math.cos(az),0);const ctr=new T.Vector3(...V.c);
+ cam.position.set(ctr.x+cx*dist,ctr.y+cy*dist,ctr.z+cz*dist);cam.lookAt(ctr);
+ L1.position.copy(cam.position).addScaledVector(right,-dist*.6).add(new T.Vector3(0,0,dist*.7));L2.position.copy(cam.position).addScaledVector(right,dist*.8);L1.target.position.copy(ctr);L2.target.position.copy(ctr);
+ R.render(scene,cam);label();return busy}
+const ANCH={'1-base-ring':[0,33,14],'2-lower-ring':[0,33,50],'3-upper-ring':[0,33,108],'4-rim':[0,33,148],'5-port-disc':[0,27,153],'6-panel':[25,17,116],'a-cup':[8,30,8],'b-spine':[-23,1.5,27]};
+const own={};for(const k in G)for(const n of G[k])own[n]=k;const tags={};for(const p of P){const d=document.createElement('div');d.className='tag';d.textContent=p[1];d.style.background=p[4];d.style.visibility='hidden';stage.appendChild(d);tags[p[0]]=d}
+function label(){const w=stage.clientWidth,h=stage.clientHeight;for(const n in tags){const d=tags[n];const on=mode=='apart'&&(!pick||pick==n);d.style.visibility=on?'visible':'hidden';if(!on)continue;const v=new T.Vector3(...ANCH[n]).applyMatrix4(groups[own[n]].matrixWorld).project(cam);d.style.transform=`translate(${(v.x+1)*w/2}px,${(1-v.y)*h/2}px)`}}
+let raf=0;const loop=()=>{raf=0;if(frame())go()};const go=()=>{raf=raf||requestAnimationFrame(loop)};
+const $=i=>document.getElementById(i);
+function ui(){for(const b of document.querySelectorAll('#modes [data-m]'))b.setAttribute('aria-pressed',b.dataset.m==mode);$('cut').setAttribute('aria-pressed',cut);$('el').setAttribute('aria-pressed',el);
+ const s=mode=='steps';$('prev').style.visibility=$('next').style.visibility=s?'':'hidden';$('prev').disabled=step<=0;$('next').disabled=step>=7;
+ $('cap').innerHTML=s?`<b>Шаг ${step+1} из 8.</b> ${STEPS[step]}`:mode=='apart'?'Слева корпус, справа внутреннее основание. Вращайте мышью или пальцем.':'Вращайте мышью или пальцем. Нажмите на деталь в списке, чтобы выделить её.';
+ for(const b of document.querySelectorAll('#parts button'))b.setAttribute('aria-pressed',b.dataset.p===pick);go()}
+$('modes').onclick=e=>{const m=e.target.dataset.m;if(!m)return;if(m=='steps'&&mode!='steps'){step=0;sNow=0;cur={}}mode=m;ui()};
+$('cut').onclick=()=>{cut=!cut;if(cut&&mode!='steps')az=1.25;ui()};$('el').onclick=()=>{el=!el;ui()};$('prev').onclick=()=>{step=Math.max(0,step-1);ui()};$('next').onclick=()=>{step=Math.min(7,step+1);ui()};
+for(const p of P){const b=document.createElement('button');b.dataset.p=p[0];b.innerHTML=`<span class="n" style="background:${p[4]}">${p[1]}</span><span>${p[2]}<small>${p[3]}</small></span>`;b.onclick=()=>{pick=pick===p[0]?null:p[0];ui()};$('parts').appendChild(b)}
+$('zoom').onpointerdown=e=>e.stopPropagation();$('zoom').onclick=e=>{if(e.target.tagName!='BUTTON')return;zoom=Math.max(.7,Math.min(4,zoom*(e.target.textContent=='+'?1.3:1/1.3)));go()};
+let drag=null;stage.onpointerdown=e=>{drag=[e.clientX,e.clientY];stage.setPointerCapture(e.pointerId)};stage.onpointermove=e=>{if(!drag)return;az-=(e.clientX-drag[0])*.008;alt=Math.max(-1.45,Math.min(1.45,alt+(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY];go()};stage.onpointerup=stage.onpointercancel=()=>drag=null;
+new ResizeObserver(go).observe(stage);
+const q=new URLSearchParams(location.hash.slice(1));if(q.get('m')){mode=q.get('m');cut=q.has('cut');el=!q.has('noel');pick=q.get('p');if(q.has('az'))az=+q.get('az');if(q.has('alt'))alt=+q.get('alt');if(q.has('s')){step=+q.get('s');sNow=q.has('sn')?+q.get('sn'):step}if(q.has('z'))zoom=+q.get('z');if(q.has('cz'))ZC=+q.get('cz');if(q.has('H'))stage.style.height=q.get('H')+'px';cur={};if(q.has('shot')){document.body.style.background='#eef1f4';for(const i of['modes','steps','parts','zoom'])$(i).style.display='none'}}
+ui();
+</script></body></html>
