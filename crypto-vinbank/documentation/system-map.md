@@ -12,16 +12,16 @@ flowchart LR
         direction TB
         chain["Обозреватель Bitcoin<br/>остаток на адресах"]
         bybit["Bybit<br/>BTC/USDT,<br/>остаток на бирже"]
-        rap["Rapira<br/>USDT/RUB"]
+        cbr["Зеркало ЦБ<br/>курс доллара"]
     end
 
     chain -->|"сколько BTC"| srv
     bybit -->|"курс BTC"| srv
-    rap -->|"курс USDT"| srv
+    cbr -->|"курс доллара"| srv
 
     srv[("Сервер пользователя<br/>адреса и ключи остаются здесь")]
     srv -->|"количество, курсы<br/>без адресов"| cry["crypto-vinbank<br/>считает и показывает"]
-    cry -->|"asset.value<br/>85 459,83 ₽"| fin["finance-vinbank<br/>капитал"]
+    cry -->|"asset.value<br/>83 278,17 ₽"| fin["finance-vinbank<br/>капитал"]
 ```
 
 ## 2. Расчёт внутри банки
@@ -33,8 +33,8 @@ flowchart LR
     sum -->|"0,02 BTC"| m1(("×"))
     r1["BTC/USDT, Bybit<br/>49 358,80"] --> m1
     m1 -->|"987,18 USDT"| m2(("×"))
-    r2["USDT/RUB, Rapira<br/>86,57 ₽"] --> m2
-    m2 --> total["Если продать сейчас<br/>85 459,83 ₽"]
+    r2["USDT/RUB: ЦБ 81,9040 + 3 %<br/>84,36 ₽"] --> m2
+    m2 --> total["Если продать сейчас<br/>83 278,17 ₽"]
 ```
 
 ## 3. Модули и события
@@ -55,7 +55,7 @@ flowchart LR
 ```mermaid
 sequenceDiagram
     autonumber
-    participant X as Bybit, Rapira, обозреватель
+    participant X as Bybit, зеркало ЦБ, обозреватель
     participant S as Сервер
     participant C as crypto-vinbank
     participant F as finance-vinbank
@@ -70,8 +70,8 @@ sequenceDiagram
         S-->>C: Курсы из кэша
         C->>C: Остаток × BTC/USDT × USDT/RUB
         C->>C: Обновляет экран и шкалу
-        C->>F: DATA asset.value 85 459,83 RUB
-        F->>F: Капитал = счета + 85 459,83 ₽
+        C->>F: DATA asset.value 83 278,17 RUB
+        F->>F: Капитал = счета + 83 278,17 ₽
     end
 ```
 

@@ -24,7 +24,8 @@ extra_scripts = pre:tools/bank_check.py
 
 | Что | Когда | Запрос |
 | --- | --- | --- |
-| Курсы BTC и USDT | Раз в 60 с | `GET /api/v1/feeds/crypto.rates?pairs=BTCUSDT,USDTRUB` |
+| Курс BTC | Раз в 60 с | `GET /api/v1/feeds/crypto.rates?pairs=BTCUSDT` |
+| Курс доллара | Раз в час | `GET /api/v1/feeds/currency.rates?codes=USD` |
 | Остатки | Раз в 5 мин | `GET /api/v1/feeds/wallet.balances` |
 | Список кошельков и ручные остатки | Раз в 5 мин | `GET /api/v1/devices/me/state` |
 | Всё сразу | При включении и по кнопке OK | |
@@ -35,7 +36,7 @@ extra_scripts = pre:tools/bank_check.py
 
 | Событие | Кто отправляет | Кто слушает |
 | --- | --- | --- |
-| `feed.crypto.rates`, `feed.wallet.balances` | Sync-клиент | `portfolio` |
+| `feed.crypto.rates`, `feed.wallet.balances`, `feed.currency.rates` | Sync-клиент | `portfolio` |
 | `state.updated` | Sync-клиент | `portfolio` |
 | `portfolio.updated` | `portfolio` | `tft-display`, `trend-bar`, стопка (`asset.value`) |
 | `portfolio.stale` | `portfolio` | `tft-display`, `trend-bar` |
@@ -49,7 +50,7 @@ extra_scripts = pre:tools/bank_check.py
 - **Память.** Полный кадр — 240 × 320 × 2 байта = 150 КБ. Кадр собираем в PSRAM и отправляем целиком, поэтому нужна плата с PSRAM, например N8R8.
 - **Шрифт.** В стандартных шрифтах библиотек нет кириллицы и знака ₽. Нужен свой шрифт с цифрами, русскими буквами, `₽ ≈ × % −`. Цифры одинаковой ширины, иначе сумма дёргается при обновлении.
 - **Подсветка.** ШИМ на GPIO15.
-- **Длинные суммы.** `85 460 ₽` помещается крупным шрифтом. От 10 миллионов банка берёт шрифт меньше, но не сокращает до «10 млн».
+- **Длинные суммы.** `83 278 ₽` помещается крупным шрифтом. От 10 миллионов банка берёт шрифт меньше, но не сокращает до «10 млн».
 
 ## Шкала тренда
 
@@ -72,7 +73,7 @@ extra_scripts = pre:tools/bank_check.py
 ## С чего начать
 
 1. `portfolio` — чистый расчёт, проверяется на компьютере по [таблице случаев](valuation.md#проверка-расчёта).
-2. Фид `crypto.rates` на сервере: BTC/USDT с Bybit и USDT/RUB с Rapira.
+2. Фид `crypto.rates` на сервере: BTC/USDT с Bybit. Фид `currency.rates` общий с финансовой банкой.
 3. `tft-display` с готовыми числами, без сети.
 4. Фид `wallet.balances`: сначала ручной ввод и адреса, потом биржа и `xpub`.
 5. Стопка: `asset.value` в финансовую банку.

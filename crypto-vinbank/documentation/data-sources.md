@@ -9,50 +9,40 @@
 | Что | Источник | Запрос | Как часто |
 | --- | --- | --- | --- |
 | Курс BTC | Bybit v5 | `GET api.bybit.com/v5/market/tickers?category=spot&symbol=BTCUSDT` | 30 с |
-| Курс USDT | Rapira | `GET api.rapira.net/open/market/rates`, строка `USDT/RUB` | 60 с |
+| Курс доллара | Зеркало ЦБ | `GET www.cbr-xml-daily.ru/daily_json.js` | 1 ч |
 | Остаток на адресе | Esplora | `GET mempool.space/api/address/{адрес}`, запасной `blockstream.info/api/address/{адрес}` | 5 мин |
 | Остаток на бирже | Bybit v5 | `GET api.bybit.com/v5/account/wallet-balance`, с ключом. **Не проверено** | 5 мин |
 
 ## Что выяснилось при проверке
 
-- **На споте Bybit пар с рублём нет ни одной.** Курс USDT/RUB приходит из другого места.
-- **Рыночный USDT дороже доллара ЦБ:** 86,57 ₽ против 81,90 ₽.
+- **На споте Bybit пар с рублём нет ни одной.** Курс USDT к рублю считаем сами: доллар ЦБ + 3 %.
 - **Ошибка Bybit приходит с кодом HTTP 200.** Смотреть надо на `retCode`, а не на статус ответа.
 - **Bybit ограничивает по IP:** 600 запросов за 5 секунд. Нам хватает одного в 30 секунд. IP из США получают 403.
 
-## Откуда взять USDT/RUB
+## Курс доллара: только зеркало
 
-| Источник | Что ответил 26.12.2026 | Решение |
-| --- | --- | --- |
-| Rapira | Покупка 86,57 ₽, продажа 86,58 ₽. Без ключа | **Берём** |
-| P2P Bybit, запрос сайта | 0 объявлений по USDT/RUB, и на покупку, и на продажу | Проверить с домашнего сервера |
-| P2P Bybit, официальный API | Не проверяли: нужен ключ, и он только для рекламодателей | Не подходит |
-| ABCEX | Сайт показывал 86,77 ₽, автоматический запрос получил 403 | Не подходит |
-| CoinGecko, KuCoin | 81,74 и 81,78 ₽. Близко к мировому курсу доллара, а не к цене продажи за рубли | Не подходит |
-| Binance, HTX | Торгов в паре с рублём нет | Не подходит |
+Официальный cbr.ru не используем: на автоматические запросы полагаться нельзя. Берём зеркало cbr-xml-daily.ru — тот же фид `currency.rates`, что у финансовой банки.
 
-Что нужно знать про Rapira:
+- Нужны поля `Valute.USD.Value` и `Date`. В день проверки: 81,9040 ₽ на 26.12.2026.
+- Если зеркало не ответило, сервер отдаёт последний известный курс с его датой. Курс меняется раз в день, поэтому несколько часов простоя ничего не портят.
+- Надбавку 3 % прибавляет банка, а не сервер. Фид отдаёт чистый курс ЦБ: финансовой банке он нужен без надбавки.
 
-- **Документации на этот запрос мы не нашли.** Он может измениться без предупреждения. Сервер проверяет, что ответ похож на правду: пара на месте, покупка не выше продажи, цена не отличается от прошлой больше чем на 10 %.
-- **Площадка под санкциями Великобритании** с 26 мая 2026 года. Банка только читает открытую цену: счёт, ключ и сделки там не нужны. Если это не подходит, источник меняется в настройках фида на сервере, прошивку трогать не нужно.
-
-Курс ЦБ крипто-банке не нужен. Он остаётся в финансовой банке для валютных счетов, фид `currency.rates`.
+[Как считается курс USDT](valuation.md#курс-usdt-к-рублю)
 
 ## Фиды
 
-Черновики для реестра `bank-core/spec/feeds.yaml`:
+Фид `currency.rates` уже есть в стандарте. Черновики двух новых для реестра `bank-core/spec/feeds.yaml`:
 
 ```yaml
 - name: crypto.rates
-  description: Рыночные курсы криптовалют
+  description: Курсы пар со спотового рынка Bybit
   refresh_s: 30
   params:
-    pairs: list<string>     # BTCUSDT, USDTRUB
+    pairs: list<string>     # BTCUSDT
   fields:
     pair: string
-    price: decimal          # цена покупателя
-    change_24h: decimal     # доля: -0.0139 это −1,39 %. Может отсутствовать
-    source: string          # bybit | rapira
+    price: decimal          # цена покупателя, bid1Price
+    change_24h: decimal     # доля: -0.0139 это −1,39 %.
     updated_at: time
 
 - name: wallet.balances
@@ -69,15 +59,14 @@
     error: string           # пусто, если остаток получен
 ```
 
-Ответ `GET /api/v1/feeds/crypto.rates?pairs=BTCUSDT,USDTRUB`:
+Ответ `GET /api/v1/feeds/crypto.rates?pairs=BTCUSDT`:
 
 ```json
 {
   "feed": "crypto.rates",
   "updated_at": "2026-12-26T23:09:35Z",
   "items": [
-    { "pair": "BTCUSDT", "price": "49358.8", "change_24h": "-0.0139", "source": "bybit",  "updated_at": "2026-12-26T23:09:35Z" },
-    { "pair": "USDTRUB", "price": "86.57",                            "source": "rapira", "updated_at": "2026-12-26T23:09:33Z" }
+    { "pair": "BTCUSDT", "price": "49358.8", "change_24h": "-0.0139", "updated_at": "2026-12-26T23:09:35Z" }
   ]
 }
 ```
@@ -128,5 +117,4 @@
 
 ## Ссылки
 
-- Bybit: [ограничения API](https://bybit-exchange.github.io/docs/v5/rate-limit), [коды ошибок](https://bybit-exchange.github.io/docs/v5/error), [комиссии](https://www.bybit.com/en/help-center/article/Trading-Fee-Structure), [P2P API](https://bybit-exchange.github.io/docs/p2p/guide)
-- Санкции против Rapira: [обзор Elliptic](https://www.elliptic.co/insights/russia-linked-cryptocurrency-services-and-sanctions-evasion/), [«Код Дурова»](https://kod.ru/blockirovka-crypto-v-russia)
+Bybit: [ограничения API](https://bybit-exchange.github.io/docs/v5/rate-limit), [коды ошибок](https://bybit-exchange.github.io/docs/v5/error), [комиссии](https://www.bybit.com/en/help-center/article/Trading-Fee-Structure).

@@ -27,7 +27,7 @@
 <text x="77.0" y="213.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#8fa0b0" text-anchor="start">Биткоин</text>
 <text x="293.0" y="213.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#8fa0b0" text-anchor="end">14:05</text>
 <text x="77.0" y="244.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#c4cfd9" text-anchor="start">Если продать сейчас</text>
-<text x="77.0" y="284.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="37" font-weight="700" fill="#ffffff" text-anchor="start">85 460 ₽</text>
+<text x="77.0" y="284.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="37" font-weight="700" fill="#ffffff" text-anchor="start">83 278 ₽</text>
 <text x="77.0" y="310.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#c4cfd9" text-anchor="start">≈ 987,18 USDT</text>
 <text x="293.0" y="310.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="600" fill="#ff7b72" text-anchor="end">−1,4 %</text>
 <rect x="77" y="326" width="216" height="1" fill="#232b34"/>
@@ -36,14 +36,14 @@
 <text x="77.0" y="396.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#8fa0b0" text-anchor="start">BTC / USDT</text>
 <text x="293.0" y="396.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="500" fill="#ffffff" text-anchor="end">49 358,80</text>
 <text x="77.0" y="434.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#8fa0b0" text-anchor="start">USDT / RUB</text>
-<text x="293.0" y="434.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="500" fill="#ffffff" text-anchor="end">86,57 ₽</text>
+<text x="293.0" y="434.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="500" fill="#ffffff" text-anchor="end">84,36 ₽</text>
 <rect x="77" y="460" width="216" height="1" fill="#232b34"/>
 <text x="77.0" y="486.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#8fa0b0" text-anchor="start">Bybit 14:05</text>
-<text x="293.0" y="486.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#8fa0b0" text-anchor="end">Rapira 14:05</text>
+<text x="293.0" y="486.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#8fa0b0" text-anchor="end">ЦБ 26.12 + 3 %</text>
 <text x="697.0" y="213.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#8fa0b0" text-anchor="start">Биткоин</text>
 <text x="913.0" y="213.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#ffb454" text-anchor="end">нет связи 12 мин</text>
 <text x="697.0" y="244.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#8fa0b0" text-anchor="start">Стоило в 13:53</text>
-<text x="697.0" y="284.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="37" font-weight="700" fill="#8fa0b0" text-anchor="start">85 460 ₽</text>
+<text x="697.0" y="284.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="37" font-weight="700" fill="#8fa0b0" text-anchor="start">83 278 ₽</text>
 <text x="697.0" y="310.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#8fa0b0" text-anchor="start">≈ 987,18 USDT</text>
 <rect x="697" y="326" width="216" height="1" fill="#232b34"/>
 <text x="697.0" y="358.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#8fa0b0" text-anchor="start">В кошельке</text>
@@ -51,10 +51,10 @@
 <text x="697.0" y="396.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#8fa0b0" text-anchor="start">BTC / USDT</text>
 <text x="913.0" y="396.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="500" fill="#8fa0b0" text-anchor="end">49 358,80</text>
 <text x="697.0" y="434.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#8fa0b0" text-anchor="start">USDT / RUB</text>
-<text x="913.0" y="434.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="500" fill="#8fa0b0" text-anchor="end">86,57 ₽</text>
+<text x="913.0" y="434.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="500" fill="#8fa0b0" text-anchor="end">84,36 ₽</text>
 <rect x="697" y="460" width="216" height="1" fill="#232b34"/>
 <text x="697.0" y="486.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#8fa0b0" text-anchor="start">Bybit 13:53</text>
-<text x="913.0" y="486.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#8fa0b0" text-anchor="end">Rapira 13:53</text>
+<text x="913.0" y="486.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#8fa0b0" text-anchor="end">ЦБ 26.12 + 3 %</text>
 <text x="1007.0" y="213.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#8fa0b0" text-anchor="start">Биткоин</text>
 <text x="1223.0" y="213.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#8fa0b0" text-anchor="end">14:05</text>
 <text x="1007.0" y="244.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#c4cfd9" text-anchor="start">Если продать сейчас</text>
@@ -66,21 +66,21 @@
 <text x="1007.0" y="396.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#8fa0b0" text-anchor="start">BTC / USDT</text>
 <text x="1223.0" y="396.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="500" fill="#ffffff" text-anchor="end">49 358,80</text>
 <text x="1007.0" y="434.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#8fa0b0" text-anchor="start">USDT / RUB</text>
-<text x="1223.0" y="434.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="500" fill="#ffffff" text-anchor="end">86,57 ₽</text>
+<text x="1223.0" y="434.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="500" fill="#ffffff" text-anchor="end">84,36 ₽</text>
 <rect x="1007" y="460" width="216" height="1" fill="#232b34"/>
 <text x="1007.0" y="486.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#8fa0b0" text-anchor="start">Bybit 14:05</text>
-<text x="1223.0" y="486.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#8fa0b0" text-anchor="end">Rapira 14:05</text>
+<text x="1223.0" y="486.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#8fa0b0" text-anchor="end">ЦБ 26.12 + 3 %</text>
 <text x="387.0" y="213.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#8fa0b0" text-anchor="start">Кошельки</text>
 <text x="603.0" y="213.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#8fa0b0" text-anchor="end">14:05</text>
 <circle cx="392" cy="245" r="5" fill="#f7a93b"/>
 <text x="404.0" y="250.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="600" fill="#ffffff" text-anchor="start">Холодный</text>
 <text x="404.0" y="274.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#c4cfd9" text-anchor="start">0,015 BTC</text>
-<text x="603.0" y="274.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" fill="#ffffff" text-anchor="end">64 095 ₽</text>
+<text x="603.0" y="274.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" fill="#ffffff" text-anchor="end">62 459 ₽</text>
 <rect x="387" y="290" width="216" height="1" fill="#232b34"/>
 <circle cx="392" cy="319" r="5" fill="#f7a93b"/>
 <text x="404.0" y="324.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="600" fill="#ffffff" text-anchor="start">Телефон</text>
 <text x="404.0" y="348.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#c4cfd9" text-anchor="start">0,005 BTC</text>
-<text x="603.0" y="348.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" fill="#ffffff" text-anchor="end">21 365 ₽</text>
+<text x="603.0" y="348.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" fill="#ffffff" text-anchor="end">20 820 ₽</text>
 <rect x="387" y="364" width="216" height="1" fill="#232b34"/>
 <text x="387.0" y="414.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#c4cfd9" text-anchor="start">Всего</text>
 <text x="387.0" y="444.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff" text-anchor="start">0,02 BTC</text>

@@ -73,9 +73,9 @@ function screen(){const c=document.createElement('canvas');c.width=480;c.height=
  const t=(s,X,Y,z,col,w=400,al='left')=>{x.font=`${w} ${z}px "Inter",system-ui,"Segoe UI",Roboto,"DejaVu Sans",sans-serif`;x.fillStyle=col;x.textAlign=al;x.fillText(s,X,Y)};
  const F='#fff',D='#8fa0b0',L='#c4cfd9',line=y=>{x.fillStyle='#232b34';x.fillRect(12,y,216,1)},row=(y,a,b)=>{t(a,12,y,14,D);t(b,228,y,17,F,500,'right')};
  t('Биткоин',12,23,14,D,500);t('14:05',228,23,14,D,500,'right');
- t('Если продать сейчас',12,54,14,L);t('85 460 ₽',12,94,37,F,700);t('≈ 987,18 USDT',12,120,15,L);t('−1,4 %',228,120,16,'#ff7b72',600,'right');
- line(136);row(168,'В кошельке','0,02 BTC');row(206,'BTC / USDT','49 358,80');row(244,'USDT / RUB','86,57 ₽');
- line(270);t('Bybit 14:05',12,296,13,D);t('Rapira 14:05',228,296,13,D,400,'right');
+ t('Если продать сейчас',12,54,14,L);t('83 278 ₽',12,94,37,F,700);t('≈ 987,18 USDT',12,120,15,L);t('−1,4 %',228,120,16,'#ff7b72',600,'right');
+ line(136);row(168,'В кошельке','0,02 BTC');row(206,'BTC / USDT','49 358,80');row(244,'USDT / RUB','84,36 ₽');
+ line(270);t('Bybit 14:05',12,296,13,D);t('ЦБ 26.12 + 3 %',228,296,13,D,400,'right');
  const tx=new T.CanvasTexture(c);tx.encoding=T.sRGBEncoding;tx.anisotropy=R.capabilities.getMaxAnisotropy();
  const m=new T.Mesh(new T.PlaneGeometry(30.6,40.8),new T.MeshBasicMaterial({map:tx}));
  m.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(new T.Vector3(0,1,0),new T.Vector3(0,0,1),new T.Vector3(1,0,0)));m.position.set(24.06,0,92.1);return m}

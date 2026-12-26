@@ -14,10 +14,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "3d"))
 from drawings import HEAD, INK, MONO, MUTE, Sheet  # noqa: E402
 
 # Курсы — настоящие, сняты 26.12.2026 в 23:09 UTC: BTC/USDT — Bybit spot (bid1Price и
-# price24hPcnt), USDT/RUB — Rapira (bidPrice). Количество BTC придумано для примера.
+# price24hPcnt), доллар — ЦБ РФ через зеркало. Курс USDT — доллар ЦБ плюс надбавка. Количество BTC придумано для примера.
 WALLETS = (("Холодный", D("0.015")), ("Телефон", D("0.005")))
 BTC_USDT, BTC_CHANGE = D("49358.8"), D("-0.0139")
-USDT_RUB = D("86.57")
+CBR_USD, MARKUP = D("81.9040"), D("3")
+USDT_RUB = (CBR_USD * (1 + MARKUP / 100)).quantize(D("0.01"), ROUND_HALF_UP)
 
 AMOUNT = sum(q for _, q in WALLETS)
 TOTAL_USDT = AMOUNT * BTC_USDT
@@ -80,7 +81,7 @@ def main_screen(sc, state="ok"):
     sc.row(244, "USDT / RUB", f"{fmt(USDT_RUB, 2)} ₽", main)
     sc.rule(270)
     sc.t(12, 296, "Bybit 13:53" if stale else "Bybit 14:05", 13, DIM)
-    sc.t(228, 296, "Rapira 13:53" if stale else "Rapira 14:05", 13, DIM, anchor="end")
+    sc.t(228, 296, f"ЦБ 26.12 + {MARKUP} %", 13, DIM, anchor="end")
 
 
 def screens_sheet():
@@ -137,7 +138,7 @@ def valuation_sheet():
     s.card(40, 110, 1220, 210, "Расчёт")
     cells = (("В кошельке", f"{short(AMOUNT)} BTC", "сумма по адресам", "#fff4de"), "×",
              ("Курс BTC / USDT", fmt(BTC_USDT, 2), "Bybit, цена покупателя", "#e4eefb"), "×",
-             ("Курс USDT / RUB", f"{fmt(USDT_RUB, 2)}", "Rapira, цена покупателя", "#e4eefb"), "=",
+             ("Курс USDT / RUB", fmt(USDT_RUB, 2), f"доллар ЦБ {fmt(CBR_USD, 4)} + {MARKUP} %", "#e4eefb"), "=",
              ("Если продать", f"{fmt(TOTAL, 2)} ₽", f"или {fmt(TOTAL_USDT, 2)} USDT", "#dcf6e6"))
     x = 60
     for cell in cells:
@@ -156,7 +157,7 @@ def valuation_sheet():
     s.text(40, 362, "Почему на руки выйдет немного другая сумма", 20, 600, INK, font=HEAD)
     notes = (("Комиссия биржи", f"−{fmt(TOTAL * D('0.001'))} ₽", ("0,1 % со сделки.", "На части тарифов 0,2 %")),
              ("Глубина стакана", "≈ 0 ₽", ("Первый покупатель брал", "0,46 BTC, кошелёк меньше")),
-             ("Где продать USDT", "86,57–86,77", ("Rapira и ABCEX в один день.", "На P2P курс опять другой")),
+             ("Курс USDT", "ЦБ + 3 %", ("Это оценка. Настоящий курс", "у каждой площадки свой")),
              ("Вывод рублей", "зависит", ("Комиссия сети, площадки", "и банка. Заранее не посчитать")))
     for i, (title, value, lines) in enumerate(notes):
         x = 40 + i * 310
